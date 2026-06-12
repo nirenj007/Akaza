@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn more about Niranjan's education background, electronics experience, and engineering skillset.">
+    <title>Niranjan | About Me</title>
+    <style>
+        /* Base Reset & Variables */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --primary-color: #1e293b;
+            --secondary-color: #2563eb;
+            --accent-color: #3b82f6;
+            --text-dark: #0f172a;
+            --text-light: #f8fafc;
+            --bg-light: #f1f5f9;
+            --card-bg: #ffffff;
+            --focus-outline: 3px solid #f59e0b;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        /* Accessibility Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            background: var(--secondary-color);
+            color: white;
+            padding: 1rem;
+            z-index: 1000;
+            transition: top 0.2s;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: var(--focus-outline);
+        }
+
+        /* Focus Styles */
+        a:focus, button:focus {
+            outline: var(--focus-outline);
+            outline-offset: 2px;
+        }
+
+        /* Sticky Nav */
+        header {
+            background-color: var(--primary-color);
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+        }
+        .logo {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            transition: color 0.2s, background-color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--text-light);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .nav-links a.active {
+            color: var(--text-light);
+            background-color: var(--secondary-color);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Profile Layout */
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .about-img {
+            border-radius: 50%;
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border: 4px solid var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+        .profile-container h1 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .bio-text {
+            font-size: 1.1rem;
+            color: #334155;
+            max-width: 700px;
+            text-align: justify;
+        }
+
+        /* Info Sections */
+        .info-section {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        .info-section h2 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.25rem;
+            border-bottom: 2px solid var(--bg-light);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Skills Lists */
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .skills-list li {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: var(--secondary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Education Setup */
+        .edu-list {
+            list-style-position: inside;
+        }
+        .edu-list li {
+            margin-bottom: 0.75rem;
+            font-size: 1.05rem;
+        }
+        .edu-list strong {
+            color: var(--secondary-color);
+        }
+
+        /* Fixed Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 0.75rem;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            font-weight: bold;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99;
+            transition: background-color 0.2s;
+        }
+        .back-to-top:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+        .footer-links a:hover {
+            color: var(--text-light);
+            text-decoration: underline;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .profile-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo" aria-label="Niranjan Portfolio Home">NIRANJAN</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active" aria-current="page">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section class="profile-container">
+            <img src="https://picsum.photos/180/180" alt="Niranjan smiling structural headshot portrait" class="about-img">
+            <h1>About Me</h1>
+            <p class="bio-text">
+                I am an enthusiastic Electronics and Instrumentation Engineer dedicated to developing precision hardware frameworks and scalable software implementations. With a comprehensive background spanning instrumentation design and modern core development methodologies, I enjoy building dynamic interfaces that bridge physical engineering systems with interactive, digital components. I aim to create optimized architectures that deliver reliable, high-performance operational metrics.
+            </p>
+        </section>
+
+        <section class="info-section">
+            <h2>Technical Skillset</h2>
+            <ul class="skills-list">
+                <li>SolidWorks</li>
+                <li>HTML/CSS</li>
+                <li>Python</li>
+                <li>JavaScript</li>
+            </ul>
+        </section>
+
+        <section class="info-section">
+            <h2>Education History</h2>
+            <ul class="edu-list">
+                <li>
+                    <strong>Electronics and Instrumentation</strong> — KTU University (Expected Graduation: 2025 - 2029)
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <a href="#" class="back-to-top" aria-label="Back to top">↑</a>
+
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">Home</a> | 
+            <a href="projects.html">My Work</a> | 
+            <a href="contact.html">Get in Touch</a>
+        </div>
+        <p>&copy; 2026 Niranjan. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
